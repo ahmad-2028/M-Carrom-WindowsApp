@@ -1,0 +1,19 @@
+# This repository publishes only the editable Windows desktop app.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/desktop/
+
+/desktop/*
+!/desktop/main.js
+!/desktop/preload.js
+!/desktop/config.json
+!/desktop/offline.html
+!/desktop/server-dialog.html
+!/desktop/package.json
+!/desktop/package-lock.json
+!/desktop/assets/
+
+/desktop/assets/*
+!/desktop/assets/icon.ico

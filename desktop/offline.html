@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>M-carrom — Connection Error</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #2c1f16, #140d09 70%);
+      color: #f6e7d0;
+    }
+    .card {
+      width: 100%; max-width: 480px; padding: 32px; border-radius: 18px;
+      background: rgba(34, 24, 17, 0.96);
+      border: 1px solid rgba(226, 177, 94, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    h1 { margin: 0 0 10px; font-size: 24px; color: #f6d591; }
+    p { margin: 0 0 12px; color: #ccb698; line-height: 1.5; font-size: 14px; }
+    .url {
+      display: inline-block; margin: 4px 0 16px; padding: 6px 12px; border-radius: 8px;
+      background: rgba(0, 0, 0, 0.32); color: #f8e9d2; font-family: Consolas, monospace; font-size: 13px;
+      word-break: break-all;
+    }
+    .err { color: #ef8a7a; font-size: 12px; margin-bottom: 20px; min-height: 16px; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    button {
+      border: 0; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    button:hover { filter: brightness(1.08); }
+    button:active { transform: translateY(1px); }
+    .primary { background: linear-gradient(135deg, #d79c3f, #b87424); color: #1a1109; }
+    .secondary { background: rgba(255, 255, 255, 0.08); color: #f6e7d0; border: 1px solid rgba(255, 255, 255, 0.16); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Could not connect to server</h1>
+    <p>M-carrom could not load the game from:</p>
+    <div class="url" id="serverUrlText">http://localhost:3000</div>
+    <div class="err" id="errorText"></div>
+    <div class="actions">
+      <button type="button" class="primary" id="retryBtn">Retry</button>
+      <button type="button" class="secondary" id="changeServerBtn">Change Server URL</button>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const serverUrlText = document.getElementById("serverUrlText");
+    const errorText = document.getElementById("errorText");
+    serverUrlText.textContent = params.get("serverUrl") || "http://localhost:3000";
+    errorText.textContent = params.get("error") || "";
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      window.mcarromDesktop.retryConnection();
+    });
+    document.getElementById("changeServerBtn").addEventListener("click", () => {
+      window.mcarromDesktop.openServerDialog();
+    });
+  </script>
+</body>
+</html>

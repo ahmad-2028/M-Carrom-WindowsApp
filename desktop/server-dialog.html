@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>M-carrom Server URL</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 22px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1a120d; color: #f6e7d0;
+    }
+    h1 { margin: 0 0 6px; font-size: 18px; color: #f6d591; }
+    p { margin: 0 0 14px; font-size: 13px; color: #ccb698; line-height: 1.45; }
+    input {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid rgba(226, 177, 94, 0.45);
+      background: #100b08; color: #f8e9d2; font-size: 14px;
+    }
+    input:focus { outline: none; border-color: #e6b35a; }
+    .hint { font-size: 11px; color: #a99375; margin: 8px 0 0; }
+    .err { color: #ef8a7a; font-size: 12px; min-height: 18px; margin: 6px 0 10px; }
+    .actions { display: flex; justify-content: flex-end; gap: 8px; }
+    button {
+      border: 0; border-radius: 9px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .secondary { background: rgba(255, 255, 255, 0.08); color: #f6e7d0; }
+    .primary { background: linear-gradient(135deg, #d79c3f, #b87424); color: #1a1109; }
+  </style>
+</head>
+<body>
+  <form id="serverForm">
+    <h1>Server URL</h1>
+    <p>Enter your live M-carrom server address (for example <code>https://your-domain.com</code>) or <code>http://localhost:3000</code> for local play.</p>
+    <input id="urlInput" type="url" placeholder="https://your-domain.com" required>
+    <div class="hint" id="defaultHint"></div>
+    <div class="err" id="errText"></div>
+    <div class="actions">
+      <button type="button" class="secondary" id="resetBtn">Use Default</button>
+      <button type="submit" class="primary">Save &amp; Connect</button>
+    </div>
+  </form>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const input = document.getElementById("urlInput");
+    const errText = document.getElementById("errText");
+    const defaultUrl = params.get("defaultUrl") || "http://localhost:3000";
+    input.value = params.get("currentUrl") || defaultUrl;
+    document.getElementById("defaultHint").textContent = `Default: ${defaultUrl}`;
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      input.value = defaultUrl;
+      errText.textContent = "";
+    });
+
+    document.getElementById("serverForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errText.textContent = "";
+      try {
+        await window.mcarromDesktop.setServerUrl(input.value);
+      } catch (error) {
+        errText.textContent = (error && error.message) || "Invalid server URL.";
+      }
+    });
+  </script>
+</body>
+</html>
