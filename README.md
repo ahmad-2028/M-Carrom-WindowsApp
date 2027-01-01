@@ -1,4 +1,4 @@
-M-Carrom Windows App
+**<h1>M-Carrom Windows App</h1>**
 
 M-Carrom is a Windows desktop version of the carrom game, built with Electron. This repository contains the Windows app source code only; the web app and Android app are maintained separately.
 
